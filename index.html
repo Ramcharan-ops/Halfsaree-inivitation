@@ -398,7 +398,7 @@ function loadSong(){return new Promise(function(done){
   fetch('song.mp3').then(function(r){if(!r.ok||/text\/html/.test(r.headers.get('content-type')||''))throw 0;return r.blob()}).then(function(b){clearTimeout(t);if(!settled)make(URL.createObjectURL(b))}).catch(function(){clearTimeout(t);fin(false)});
 })}
 function ui(){if(audio){music.innerHTML=playing?PAUSE:PLAY;music.setAttribute('aria-label',playing?'Pause music':'Play music');music.removeAttribute('href');music.removeAttribute('target');music.setAttribute('role','button');music.tabIndex=0}
-  else{music.innerHTML=NOTE+'<span>Our song</span>';music.href='https://youtu.be/b5_V2foJJb0';music.target='_blank';music.removeAttribute('role');music.removeAttribute('aria-label')}}
+  else{music.innerHTML=NOTE+'<span>Our song</span>';music.href='https://youtube.com/shorts/S8vFbPTxHFI?si=Mdi9c2y2Abm-k3sd';music.target='_blank';music.removeAttribute('role');music.removeAttribute('aria-label')}}
 function playSong(){if(!audio)return;
   var AC=window.AudioContext||window.webkitAudioContext;
   if(!actx&&AC&&location.protocol!=='file:'){try{actx=new AC();gain=actx.createGain();actx.createMediaElementSource(audio).connect(gain);gain.connect(actx.destination)}catch(e){gain=null}}
